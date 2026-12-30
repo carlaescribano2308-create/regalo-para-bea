@@ -54,14 +54,16 @@ footer{text-align:center;color:#aab;padding:10px}
 <script>
 const $=id=>document.getElementById(id);
 const qs=[
-{q:"¿Quién es la mejor amiga del mundo?",o:["Yo, obviamente","La que te está mandando esto","No lo sé, estoy aquí por el confeti"],c:1,ok:"Correcto. Has aprobado el examen de amistad 😂",bad:"Mal. Muy mal. Piénsalo otra vez JAJAJA"},
-{q:"¿Qué nos espera en 2027?",o:["Planes normales y tranquilos","Dormir 12 horas seguidas","Seguir haciendo el tonto juntas"],c:2,ok:"Exacto. No sabemos hacerlo de otra forma.",bad:"Eso suena precioso, pero no es lo nuestro."},
-{q:"¿Cuánto me quieres?",o:["Mucho","Muchísimo","Hasta el váter y volver 🚽"],c:-1,ok:"",bad:"JAJAJA no. Es muchísimo más que eso."}];
+{q:"¿Dónde nos conocimos?",o:["En el trabajo","En una discoteca","En Roma"],c:0,ok:"Correcto. Y mira cómo hemos acabado JAJAJA",bad:"Mal. Roma vino después, acuérdate bien."},
+{q:"¿Por qué te caía mal al principio?",o:["Porque llegaba siempre tarde","Porque hablaba demasiado","Porque pensabas que era otaku"],c:2,ok:"JAJAJA sí. Y la otaku te ha salido bien al final.",bad:"Nooo. Piensa, piensa… era algo más friki."},
+{q:"¿Cuál fue nuestro primer viaje juntas?",o:["Londres","Roma","París"],c:1,ok:"Exacto. Roma, cómo olvidarlo.",bad:"Mal. Ese viaje fue después."},
+{q:"¿Qué eres para mí, aunque no tengas la etiqueta?",o:["Una compañera de trabajo sin más","Una conocida","Una de mis mejores amigas"],c:2,ok:"Eso. Sin etiqueta, pero de las mejores.",bad:"JAJAJA no. Tú sabes perfectamente lo que eres."},
+{q:"¿Y tú qué eres en el fondo?",o:["Una santa","Un angelito","La persona más tranquila del mundo"],c:-1,ok:"",bad:"JAJAJA ninguna de esas, y lo sabes."}];
 let qi=0;
 function showQ(){const q=qs[qi];$("qTitle").textContent=q.q;$("feedback").textContent="";$("opts").innerHTML="";
 q.o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>answer(i);$("opts").appendChild(b)})}
 function answer(i){const q=qs[qi];
-if(q.c===-1){$("feedback").textContent=q.bad;$("opts").innerHTML="";const b=document.createElement("button");b.textContent="No se puede medir 💗";b.onclick=finish;$("opts").appendChild(b);return}
+if(q.c===-1){$("feedback").textContent=q.bad;$("opts").innerHTML="";const b=document.createElement("button");b.textContent="Una tóxica, pero se te quiere 💗";b.onclick=finish;$("opts").appendChild(b);return}
 if(i===q.c){$("feedback").textContent=q.ok;qi++;setTimeout(()=>qi<qs.length?showQ():finish(),900)}
 else $("feedback").textContent=q.bad}
 function finish(){$("quiz").classList.add("hidden");$("content").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});confetti(50)}
